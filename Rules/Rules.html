@@ -1,0 +1,310 @@
+{
+  "rules": {
+    "config": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "liveSettings": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      },
+      "ytTasks": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      },
+      "depositConfig": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+    },
+    "publicSettings": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "liveSettings": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "adminSecrets": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+    },
+    "contestLeaderboards": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+    },
+    "notifications": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$notifId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "users": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        "profile": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "displayName": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "gender": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "age": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "email": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "provider": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "deviceFp": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "createdAt": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "referredByCode": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "telegramId": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "telegramUsername": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "telegramFirstName": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "lastSeenAt": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "updatedAt": {
+          ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "balance": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "gramBalance": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "usdtBalance": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "ltcBalance": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "basePower": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "tempPower": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "xp": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "level": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "isBanned": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "banned": {
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "activity": {
+          ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "rewardEvents": {
+          ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        },
+        "withdrawalRequests": {
+          ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+          ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        }
+      }
+    },
+    "device_locks": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$deviceId": {
+        ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "deviceLocks": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$deviceId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "tasks": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+    },
+    "taskOrders": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+    },
+    "taskProofs": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$orderId": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        }
+      }
+    },
+    "userSubmittedTasks": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "user_tasks": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "userTasks": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "withdrawals": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "tickets": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "support_tickets": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "supportTickets": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        "$ticketId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+        }
+      }
+    },
+    "deposits": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "userOrders": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && (auth.uid === $uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "placedOrders": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "referralWall": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$slotId": {
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "referralExchange": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "ytPromos": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "ytCreatorPromos": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "proofs": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "social_proofs": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "youtuber_promos": {
+      ".read": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+      "$itemId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+      }
+    },
+    "honor": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'cmYCZZEGMoYi4O5mMiAQoptlgAC3' || auth.token.email === 'asm125083@gmail.com')"
+    }
+  }
+}
