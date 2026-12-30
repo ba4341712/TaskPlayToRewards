@@ -8,7 +8,7 @@
   <meta property="og:site_name" content="TaskToPlayRewards" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TaskToPlayRewards — Play, Complete Tasks & Earn" />
-  <meta property="og:description" content="Explore 4-hour virtual mining, arcade games, social tasks, offerwalls, shortlinks, daily quests, lucky spin, monthly contests, referrals, campaign orders, wallet rewards, and a help desk." />
+  <meta property="og:description" content="Explore 4-hour virtual mining, arcade games, social tasks, offerwalls, daily quests, lucky spin, monthly contests, referrals, campaign orders, wallet rewards, and a help desk." />
   <meta property="og:image" content="https://gram-coin-miner.web.app/brand-logo.svg" />
   <meta property="og:image:alt" content="TaskToPlayRewards original brand mark" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -340,7 +340,7 @@
             </div>
             <div class="ch-feat-card">
               <div class="ch-feat-icon">💰</div>
-              <div><b style="font-size:13px; color:var(--accent-green);">Tasks, Offerwalls & Shortlinks</b><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">PTC surf tasks, Aviso partner widget, YouTube tasks, social proof submissions & daily quests.</div></div>
+              <div><b style="font-size:13px; color:var(--accent-green);">Tasks & Offerwalls</b><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">PTC surf tasks, Aviso partner widget, YouTube tasks, social proof submissions & daily quests.</div></div>
             </div>
             <div class="ch-feat-card">
               <div class="ch-feat-icon">🏆</div>
@@ -633,7 +633,7 @@
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <button class="btn-dark btn-sm" id="gameSoundToggleBtn" onclick="toggleGameSound()">🔊 Sound: ON</button>
-            <button class="btn-gold btn-sm" onclick="openSponsoredBreakModal()">🎬 Claim Pending Reward</button>
+            <button class="btn-gold btn-sm" onclick="openSponsoredBreakModal()">🎬 Double Pending Reward</button>
           </div>
         </div>
 
@@ -649,16 +649,22 @@
       </div>
     </section>
 
-    <!-- SECTION 3: EARN (TASKS, OFFERWALLS, SHORTLINKS, POST TASK) -->
+    <!-- SECTION 3: EARN (TASKS, OFFERWALLS, POST TASK) -->
     <section id="sec-earn" class="section">
       <div class="tabs">
         <button class="tab-btn active" onclick="switchEarnTab('ptc', this)">👁️ Tasks & PTC</button>
         <button class="tab-btn" onclick="switchEarnTab('offerwalls', this)">🌐 Offerwalls</button>
-        <button class="tab-btn" onclick="switchEarnTab('shortlinks', this)">🔗 Shortlinks</button>
         <button class="tab-btn" onclick="switchEarnTab('post', this)">➕ Post Task</button>
       </div>
 
       <div id="earn-ptc" class="earn-sub">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎁 Direct Link Bonuses</div>
+            <span class="badge badge-gold">ADMIN CONFIGURED</span>
+          </div>
+          <div id="directLinkButtonsList"></div>
+        </div>
         <div id="ptcList"></div>
         <div class="card" style="margin-top:14px;">
           <div class="card-header"><div class="card-title">📋 Community Tasks & Campaign Orders</div><span class="badge badge-cyan">ADMIN-VERIFIED</span></div>
@@ -710,13 +716,6 @@
             </div>
           </div>
           <div id="ytList"></div>
-        </div>
-      </div>
-
-      <div id="earn-shortlinks" class="earn-sub" style="display:none;">
-        <div class="card">
-          <div class="card-title">🔗 Shortlinks Wall</div>
-          <div id="shortlinksList" style="margin-top:10px;"></div>
         </div>
       </div>
 
@@ -809,8 +808,8 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchContestCat('offerwall', this)">🌐 Offerwalls</button>
           <button class="tab-btn" onclick="switchContestCat('referral', this)">🤝 Referrals</button>
-          <button class="tab-btn" onclick="switchContestCat('shortlink', this)">🔗 Shortlinks</button>
           <button class="tab-btn" onclick="switchContestCat('ptc', this)">👁️ PTC Tasks</button>
+          <button class="tab-btn" onclick="switchContestCat('games', this)">🎮 Games</button>
         </div>
 
         <div class="podium" id="contestPodium"></div>
@@ -997,7 +996,6 @@
             <button class="tab-btn" data-suppage="Lucky Spin" onclick="selectSupportPage('Lucky Spin', this)">🎡 Lucky Spin</button>
             <button class="tab-btn" data-suppage="Tasks & PTC" onclick="selectSupportPage('Tasks & PTC', this)">👁️ Tasks & PTC</button>
             <button class="tab-btn" data-suppage="Offerwalls" onclick="selectSupportPage('Offerwalls', this)">🌐 Offerwalls</button>
-            <button class="tab-btn" data-suppage="Shortlinks" onclick="selectSupportPage('Shortlinks', this)">🔗 Shortlinks</button>
             <button class="tab-btn" data-suppage="Advertising" onclick="selectSupportPage('Advertising', this)">📢 Advertising</button>
             <button class="tab-btn" data-suppage="Place an Order" onclick="selectSupportPage('Place an Order', this)">🛒 Place an Order</button>
             <button class="tab-btn" data-suppage="Referral Wall" onclick="selectSupportPage('Referral Wall', this)">🧱 Referral Wall</button>
@@ -1015,7 +1013,6 @@
                 <option value="Lucky Spin">Lucky Spin</option>
                 <option value="Tasks & PTC">Tasks & PTC</option>
                 <option value="Offerwalls">Offerwalls</option>
-                <option value="Shortlinks">Shortlinks</option>
                 <option value="Advertising">Advertising</option>
                 <option value="Place an Order">Place an Order</option>
                 <option value="Referral Wall">Referral Wall</option>
@@ -1131,7 +1128,6 @@
                 <button type="button" class="tab-btn" data-otype="Paid Task" onclick="selectSocialOrderType('Paid Task', this)">📋 Paid Task</button>
                 <button type="button" class="tab-btn" data-otype="Banner Impressions" onclick="selectSocialOrderType('Banner Impressions', this)">🖼️ Banner Ads</button>
                 <button type="button" class="tab-btn" data-otype="PTC Visit" onclick="selectSocialOrderType('PTC Visit', this)">🌐 PTC Visit</button>
-                <button type="button" class="tab-btn" data-otype="Shortlink Boost" onclick="selectSocialOrderType('Shortlink Boost', this)">🔗 Shortlink Boost</button>
               </div>
               <select id="orderTypeSelect" onchange="syncSocialOrderTypeFromSelect(this.value)">
                 <option value="Telegram Subscribe">📢 Telegram Subscribe</option>
@@ -1156,7 +1152,6 @@
                 <option value="Paid Task">Paid Task / Assignment</option>
                 <option value="Banner Impressions">Banner Impressions</option>
                 <option value="PTC Visit">PTC Website Visit</option>
-                <option value="Shortlink Boost">Shortlink Boost</option>
               </select>
             </div>
 
@@ -1476,6 +1471,7 @@
             </div>
             <button class="btn-primary" onclick="submitPlacedOrder()">🚀 Create & Submit Order</button>
           </div>
+          <div id="myOrdersCount" class="badge badge-cyan" style="margin-top:12px;" aria-live="polite">My orders: 0</div>
           <div id="placedOrdersList" style="margin-top:14px;"></div>
         </div>
 
@@ -1764,9 +1760,10 @@
       location.reload();
     };
 
-    let app, auth, db, functions, createWithdrawalCallable, recordSessionEventCallable;
-    let startShortlinkSessionCallable, completeShortlinkSessionCallable, currentUser = null;
+    let app, auth, db, functions, createWithdrawalCallable, recordSessionEventCallable, claimDirectLinkRewardCallable;
+    let currentUser = null;
     let createTaskOrderCallable, submitTaskProofCallable;
+    let manageTaskOrderCallable;
     let lastSessionRecordUid = null;
     try {
       if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
@@ -1776,10 +1773,10 @@
         functions = getFunctions(app, "us-central1");
         createWithdrawalCallable = httpsCallable(functions, "createWithdrawal");
         recordSessionEventCallable = httpsCallable(functions, "recordSessionEvent");
-        startShortlinkSessionCallable = httpsCallable(functions, "startShortlinkSession");
-        completeShortlinkSessionCallable = httpsCallable(functions, "completeShortlinkSession");
+        claimDirectLinkRewardCallable = httpsCallable(functions, "claimDirectLinkReward");
         createTaskOrderCallable = httpsCallable(functions, "createTaskOrder");
         submitTaskProofCallable = httpsCallable(functions, "submitTaskProof");
+        manageTaskOrderCallable = httpsCallable(functions, "manageTaskOrder");
       }
     } catch (_) {}
 
@@ -1852,7 +1849,6 @@
       bonusAmount: 0,
       bonusNote: "",
       claimAdOnTasks: true,
-      claimAdOnShortlinks: true,
       claimAdOnHourly: true,
       claimAdOnQuests: true,
       socialLinks: {
@@ -1879,7 +1875,6 @@
         adLock6hEnabled: false,
         gamesEnabled: true,
         tasksEnabled: true,
-        shortlinksEnabled: true,
         offerwallsEnabled: true,
         spinEnabled: true,
         streakEnabled: true,
@@ -1892,8 +1887,8 @@
       miners: [],
       seasonTiers: [],
       ptcTasks: [],
-      shortlinks: [],
-      offerwalls: []
+      offerwalls: [],
+      directLinkButtons: []
     };
 
       function getLiveCfg() {
@@ -1924,8 +1919,8 @@
         miners: Array.isArray(saved.miners) ? saved.miners : DEFAULT_LIVE_CONFIG.miners,
         seasonTiers: Array.isArray(saved.seasonTiers) ? saved.seasonTiers : DEFAULT_LIVE_CONFIG.seasonTiers,
         ptcTasks: Array.isArray(saved.ptcTasks) ? saved.ptcTasks : DEFAULT_LIVE_CONFIG.ptcTasks,
-        shortlinks: Array.isArray(saved.shortlinks) ? saved.shortlinks : DEFAULT_LIVE_CONFIG.shortlinks,
         offerwalls: Array.isArray(saved.offerwalls) ? saved.offerwalls : DEFAULT_LIVE_CONFIG.offerwalls,
+        directLinkButtons: Array.isArray(saved.directLinkButtons) ? saved.directLinkButtons : DEFAULT_LIVE_CONFIG.directLinkButtons,
         adNetworks: Array.isArray(saved.adNetworks) ? saved.adNetworks : DEFAULT_LIVE_CONFIG.adNetworks,
         bannerAds: Array.isArray(saved.bannerAds) ? saved.bannerAds : DEFAULT_LIVE_CONFIG.bannerAds,
         spinGramPool: Array.isArray(saved.spinGramPool) ? saved.spinGramPool : DEFAULT_LIVE_CONFIG.spinGramPool
@@ -1961,7 +1956,7 @@
       lastStreakDate: "",
       pendingMined: 0,
       contestMonth: "",
-      contestPoints: { offerwall: 0, referral: 0, shortlink: 0, ptc: 0 },
+      contestPoints: { offerwall: 0, referral: 0, ptc: 0, games: 0 },
       claimedSeasonLevels: [],
       usedCoupons: [],
       racks: [null, null, null, null, null, null],
@@ -1981,7 +1976,6 @@
         spins: 0,
         lucky_spin: 0,
         ptc: 0,
-        shortlinks: 0,
         videos: 0,
         offerwalls: 0
       },
@@ -2021,7 +2015,6 @@
         spins: 0,
         lucky_spin: 0,
         ptc: 0,
-        shortlinks: 0,
         videos: 0,
         offerwalls: 0
       };
@@ -2328,19 +2321,10 @@
     let currentPendingReward = 0;
     let currentPendingGameName = "";
     let activeGameCleanup = null;
+    let gameRoundStartedAt = 0;
+    let pendingGameFinishTimer = null;
     let adPurpose = "game_reward";
     let activeSectionName = "home";
-    try {
-      const savedShortlinkSession = JSON.parse(localStorage.getItem("tasktoplay_shortlink_session_v1") || "null");
-      if (savedShortlinkSession && Number(savedShortlinkSession.expiresAt) > Date.now()) {
-        window._activeShortlinkSession = savedShortlinkSession;
-      } else {
-        localStorage.removeItem("tasktoplay_shortlink_session_v1");
-      }
-    } catch (error) {
-      console.warn("Could not restore shortlink session:", error);
-      localStorage.removeItem("tasktoplay_shortlink_session_v1");
-    }
     let isSpinning = false;
     let currentWheelAngle = 0;
 
@@ -2385,14 +2369,12 @@
       if (cat === "game_wins" || cat === "wins") return "game_wins";
       if (cat === "spins" || cat === "spin" || cat === "lucky_spin" || cat === "daily_spin") return "spins";
       if (cat === "ptc" || cat === "ptc_ads" || cat === "ads" || cat === "surf") return "ptc";
-      if (cat === "shortlinks" || cat === "shortlink" || cat === "links") return "shortlinks";
       if (cat === "videos" || cat === "video" || cat === "youtube" || cat === "yt") return "videos";
       if (cat === "offerwalls" || cat === "offerwall" || cat === "offers") return "offerwalls";
 
       // Fallback strictly from quest title if admin left metric blank/unknown
       if (ttl.includes("spin")) return "spins";
       if (ttl.includes("ptc") || ttl.includes("surf") || ttl.includes("ad")) return "ptc";
-      if (ttl.includes("shortlink") || ttl.includes("short link") || ttl.includes("link")) return "shortlinks";
       if (ttl.includes("video") || ttl.includes("youtube")) return "videos";
       if (ttl.includes("offer")) return "offerwalls";
       if (ttl.includes("win") && ttl.includes("game")) return "games";
@@ -2410,7 +2392,6 @@
           game_wins: 0,
           spins: 0,
           ptc: 0,
-          shortlinks: 0,
           videos: 0,
           offerwalls: 0
         };
@@ -2975,15 +2956,11 @@
           warnedAt5Sec = false;
           updateAdWarningBanner(adRemainingSeconds);
           if (activeSectionName === "games") {
-            if (currentPendingReward <= 0 && pendingGramReward <= 0) {
-              const fallback = calculateDualReward(1);
-              currentPendingReward = fallback.coinReward;
-              pendingGramReward = fallback.gramReward;
-              currentPendingGameName = document.getElementById("arenaTitle")?.textContent || "Arcade Session";
+            if (currentPendingReward > 0 || pendingGramReward > 0) {
+              showToast("🎁 Your game reward can be doubled with an optional ad.");
             }
-            adPurpose = "game_reward";
-            openSponsoredBreakModal();
-          } else {
+          } else if (!(activeSectionName === "earn" &&
+                       document.getElementById("earn-ptc")?.style.display !== "none")) {
             startNetworkClaimAdModal(
               "tab_cycle",
               `Sponsored ad for ${activeSectionName.toUpperCase()} tab.`,
@@ -2998,7 +2975,27 @@
 
     function finishGameWithAd(scoreFactor, gameName) {
       if (typeof activeGameCleanup === "function") { activeGameCleanup(); activeGameCleanup = null; }
+      if (scoreFactor > 0 && gameRoundStartedAt && Date.now() - gameRoundStartedAt < 30000) {
+        if (pendingGameFinishTimer) return;
+        const remaining = Math.ceil((30000 - (Date.now() - gameRoundStartedAt)) / 1000);
+        const body = document.getElementById("arenaBody");
+        if (body) body.innerHTML = `<div style="padding:16px;"><h3 style="color:var(--accent-gold);">✅ Target complete!</h3><p class="live-subnote">Keep the game open for ${remaining} more seconds to receive the base reward.</p><div id="gameRewardWaitTimer" class="badge badge-cyan">${remaining}s</div></div>`;
+        let secondsLeft = remaining;
+        const timerEl = document.getElementById("gameRewardWaitTimer");
+        pendingGameFinishTimer = setInterval(() => {
+          secondsLeft = Math.max(0, secondsLeft - 1);
+          if (timerEl) timerEl.textContent = `${secondsLeft}s`;
+          if (!secondsLeft) {
+            clearInterval(pendingGameFinishTimer);
+            pendingGameFinishTimer = null;
+            gameRoundStartedAt = Date.now() - 30000;
+            finishGameWithAd(scoreFactor, gameName);
+          }
+        }, 1000);
+        return;
+      }
       if (!scoreFactor || scoreFactor <= 0) {
+        gameRoundStartedAt = 0;
         const body = document.getElementById("arenaBody");
         if (body) {
           const gObj = rollerCoinGames.find(x => x.name === gameName);
@@ -3008,32 +3005,33 @@
       }
 
       const calc = calculateDualReward(scoreFactor);
+      gameRoundStartedAt = 0;
       state.gamesPlayed = (Number(state.gamesPlayed) || 0) + 1;
       incrementQuestCounter("games", 1);
+      state.contestPoints.games = (Number(state.contestPoints.games) || 0) + 10;
+      state.balance = parseFloat((state.balance + calc.coinReward).toFixed(4));
+      state.gramBalance = parseFloat(((state.gramBalance || 0) + calc.gramReward).toFixed(6));
       currentPendingReward = parseFloat(((currentPendingReward || 0) + calc.coinReward).toFixed(4));
       pendingGramReward = parseFloat(((pendingGramReward || 0) + calc.gramReward).toFixed(6));
       currentPendingGameName = gameName;
       isAdCompleted = false;
 
-      const intervalSec = getIntervalForSection("games");
-      if (intervalSec > 0 && adRemainingSeconds > 0) {
-        const body = document.getElementById("arenaBody");
-        if (body) {
-          const gObj = rollerCoinGames.find(x => x.name === gameName);
-          body.innerHTML = `
-            <div style="padding:16px;">
-              <h3 style="color:var(--accent-gold);">🎯 Stage Cleared in ${gameName}!</h3>
-              <p style="margin:8px 0; font-size:13px;">Queued Reward: <b>+${currentPendingReward} Coins</b> + <b>+${pendingGramReward} GRAM</b></p>
-              <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Next Ad Break in <b>${adRemainingSeconds}s</b>.</p>
-              <button class="btn-dark" onclick="startRCGame('${gObj?.id || 'meow_merge'}')">▶ Continue Next Stage</button>
+      saveState();
+      const body = document.getElementById("arenaBody");
+      if (body) {
+        const gObj = rollerCoinGames.find(x => x.name === gameName);
+        body.innerHTML = `
+          <div style="padding:16px;">
+            <h3 style="color:var(--accent-green);">🎯 30-Second Round Complete!</h3>
+            <p style="margin:8px 0;">Base reward credited: <b>+${calc.coinReward} Coins</b> + <b>+${calc.gramReward} GRAM</b>.</p>
+            <p class="live-subnote">You can optionally double this pending reward with a rewarded ad.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <button class="btn-gold" onclick="openSponsoredBreakModal()">🎬 Double Pending Reward</button>
+              <button class="btn-dark" onclick="startRCGame('${gObj?.id || "meow_merge"}')">▶ Play Again</button>
             </div>
-          `;
-        }
-        return;
+          </div>
+        `;
       }
-
-      adPurpose = "game_reward";
-      openSponsoredBreakModal();
     }
 
     let adModalReadyToClaim = false;
@@ -3065,6 +3063,146 @@
       return mobileUserAgent || window.innerWidth <= 768 ? "MOBILE" : "DESKTOP";
     }
 
+    let adsgramSdkPromise = null;
+    function loadAdsgramSdk() {
+      if (typeof window.Adsgram?.init === "function") return Promise.resolve(window.Adsgram);
+      if (adsgramSdkPromise) return adsgramSdkPromise;
+      adsgramSdkPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://sad.adsgram.ai/js/sad.min.js";
+        script.async = true;
+        script.onload = () => typeof window.Adsgram?.init === "function"
+          ? resolve(window.Adsgram)
+          : reject(new Error("Adsgram SDK loaded without its API."));
+        script.onerror = () => reject(new Error("Adsgram SDK could not be loaded."));
+        document.head.appendChild(script);
+      }).catch((error) => {
+        adsgramSdkPromise = null;
+        throw error;
+      });
+      return adsgramSdkPromise;
+    }
+
+    function showBrowserAdFallback(description, onComplete, onCancel) {
+      if (getClientEnvironment() === "TELEGRAM") return false;
+      const environment = getClientEnvironment();
+      const banners = (getLiveCfg().bannerAds || []).filter((banner) => {
+        if (!banner?.enabled || !banner.imgUrl) return false;
+        const device = String(banner.device || "ALL").toUpperCase();
+        if (device !== "ALL" && device !== environment) return false;
+        try { return new URL(banner.imgUrl).protocol === "https:"; }
+        catch (_) { return false; }
+      });
+      const overlay = document.createElement("div");
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "Sponsored ad verification");
+      overlay.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;";
+      const panel = document.createElement("div");
+      panel.className = "card";
+      panel.style.cssText = "width:min(520px,100%);max-height:90vh;overflow:auto;background:#161b2e;border:1px solid var(--accent-cyan);";
+      const heading = document.createElement("div");
+      heading.className = "card-title";
+      heading.textContent = "📺 Sponsored Banner Verification";
+      const note = document.createElement("p");
+      note.className = "live-subnote";
+      note.textContent = description;
+      const adList = document.createElement("div");
+      for (const banner of banners) {
+        const image = document.createElement("img");
+        image.src = new URL(banner.imgUrl).href;
+        image.alt = String(banner.label || "Sponsored banner");
+        image.style.cssText = "display:block;max-width:100%;max-height:140px;margin:10px auto;border-radius:8px;";
+        if (banner.clickUrl) {
+          try {
+            const clickUrl = new URL(banner.clickUrl);
+            if (clickUrl.protocol === "https:") {
+              const link = document.createElement("a");
+              link.href = clickUrl.href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.appendChild(image);
+              adList.appendChild(link);
+              continue;
+            }
+          } catch (_) {}
+        }
+        adList.appendChild(image);
+      }
+      if (!banners.length) {
+        const notice = document.createElement("p");
+        notice.className = "live-subnote";
+        notice.textContent = "No banner creative is currently configured. Complete the verification below to continue.";
+        adList.appendChild(notice);
+      }
+      const countdown = document.createElement("p");
+      countdown.className = "live-subnote";
+      countdown.setAttribute("aria-live", "polite");
+      const challenge = document.createElement("label");
+      challenge.textContent = `${1 + Math.floor(Math.random() * 8)} + ${1 + Math.floor(Math.random() * 8)} = `;
+      const answer = Number(challenge.textContent.match(/\d+/)?.[0]) +
+        Number(challenge.textContent.match(/\+\s*(\d+)/)?.[1]);
+      const input = document.createElement("input");
+      input.type = "number";
+      input.inputMode = "numeric";
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", "Captcha answer");
+      input.style.maxWidth = "100px";
+      challenge.appendChild(input);
+      const actions = document.createElement("div");
+      actions.style.cssText = "display:flex;gap:8px;justify-content:flex-end;margin-top:12px;";
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "btn-dark";
+      cancel.textContent = "Cancel";
+      const claim = document.createElement("button");
+      claim.type = "button";
+      claim.className = "btn-primary";
+      claim.textContent = "Verify & Continue";
+      claim.disabled = true;
+      claim.classList.add("btn-disabled");
+      let remaining = 12;
+      let completed = false;
+      const timer = setInterval(() => {
+        remaining = Math.max(0, remaining - 1);
+        countdown.textContent = remaining
+          ? `Please view the sponsor banner for ${remaining} more seconds.`
+          : "Timer complete. Solve the captcha to continue.";
+        if (!remaining) {
+          clearInterval(timer);
+          claim.disabled = false;
+          claim.classList.remove("btn-disabled");
+        }
+      }, 1000);
+      const close = (success) => {
+        if (completed) return;
+        completed = true;
+        clearInterval(timer);
+        overlay.remove();
+        requiredRewardAdBusy = false;
+        if (success) onComplete?.();
+        else onCancel?.();
+      };
+      claim.addEventListener("click", () => {
+        if (remaining > 0) return;
+        if (Number(input.value) !== answer) {
+          countdown.textContent = "Incorrect captcha. Try again.";
+          input.value = "";
+          input.focus();
+          return;
+        }
+        close(true);
+      });
+      cancel.addEventListener("click", () => close(false));
+      actions.append(cancel, claim);
+      panel.append(heading, note, adList, countdown, challenge, actions);
+      overlay.appendChild(panel);
+      document.body.appendChild(overlay);
+      countdown.textContent = `Please view the sponsor banner for ${remaining} more seconds.`;
+      requiredRewardAdBusy = true;
+      return true;
+    }
+
     function startNetworkClaimAdModal(purpose, descText, readyBtnLabel, onClaimFn) {
       if (requiredRewardAdBusy) {
         showToast("⚠️ A rewarded ad is already in progress. Please finish or close it first.");
@@ -3089,6 +3227,22 @@
       const slotEl = document.getElementById("adNetworkLiveSlot");
       const statusEl = document.getElementById("adSimStatusText");
       const btn = document.getElementById("watchAdRewardBtn");
+
+      const finishBrowserFallback = () => {
+        adModalReadyToClaim = true;
+        window.watchAdAndClaim();
+      };
+      const useBrowserFallback = () => {
+        if (environment !== "TELEGRAM" &&
+            showBrowserAdFallback(descText, finishBrowserFallback, () => {
+              pendingClaimCallback = null;
+              adModalReadyToClaim = false;
+            })) {
+          return true;
+        }
+        return false;
+      };
+      if (!nets.length && useBrowserFallback()) return;
 
       if (descEl) descEl.textContent = descText;
       if (slotEl) slotEl.replaceChildren();
@@ -3143,6 +3297,10 @@
           finish: (played) => {
             requiredRewardAdState = null;
             requiredRewardAdBusy = false;
+            if (!played && useBrowserFallback()) {
+              document.getElementById("adModal").classList.remove("open");
+              return;
+            }
             adModalReadyToClaim = played;
             if (btn) {
               btn.disabled = !played;
@@ -3209,12 +3367,15 @@
         if (played) {
           if (typeof state.onSuccess === "function") state.onSuccess();
         } else {
+          if (state.openFallback?.()) return;
           if (typeof state.onFailure === "function") state.onFailure();
           showToast("Ad cancelled. No reward was granted.");
         }
       };
       if (!nets.length || !modal || !slotEl || !btn) {
         requiredRewardAdBusy = false;
+        if (environment !== "TELEGRAM" && nets.length === 0 &&
+            showBrowserAdFallback(description, onSuccess, onFailure)) return;
         if (typeof onFailure === "function") onFailure();
         showToast(!nets.length
           ? "⚠️ No enabled ad networks are configured. No reward was granted."
@@ -3242,7 +3403,16 @@
       cancelBtn.style.margin = "4px";
       cancelBtn.addEventListener("click", () => finish(false));
       slotEl.appendChild(cancelBtn);
-      requiredRewardAdState = { nets, onSuccess, onFailure, finish, statusEl, attempting: false };
+      requiredRewardAdState = {
+        nets,
+        onSuccess,
+        onFailure,
+        finish,
+        statusEl,
+        attempting: false,
+        openFallback: () => environment !== "TELEGRAM" &&
+          showBrowserAdFallback(description, onSuccess, onFailure)
+      };
       btn.disabled = true;
       btn.classList.add("btn-disabled");
       btn.textContent = "📺 Waiting for verified ad";
@@ -3259,11 +3429,18 @@
           const network = state.nets[candidateIndex];
           const name = network.name || "Rewarded Network";
           try {
-            if (!/adsgram/i.test(name) || !network.blockId || typeof window.Adsgram?.init !== "function") {
+            if (state.statusEl) state.statusEl.textContent = `Playing ${name}…`;
+            if (/adsgram/i.test(name) && network.blockId) {
+              const adsgram = await loadAdsgramSdk();
+              await adsgram.init({ blockId: String(network.blockId) }).show();
+            } else if (/ton.?ads/i.test(name)) {
+              const tonAds = window.TonAds || window.TONAds || window.Ton?.Ads;
+              const play = tonAds?.showRewardedAd || tonAds?.show;
+              if (!network.blockId || typeof play !== "function") throw new Error("Ton Ads SDK unavailable");
+              await play.call(tonAds, { placementId: String(network.blockId) });
+            } else {
               throw new Error("No supported rewarded-ad SDK");
             }
-            if (state.statusEl) state.statusEl.textContent = `Playing ${name}…`;
-            await window.Adsgram.init({ blockId: String(network.blockId) }).show();
             state.finish(true);
             return;
           } catch (error) {
@@ -3273,6 +3450,7 @@
           }
         }
         if (state.statusEl) state.statusEl.textContent = "No configured rewarded provider confirmed completion. No reward was granted.";
+        state.finish(false);
       } finally {
         if (requiredRewardAdState === state) state.attempting = false;
       }
@@ -3375,19 +3553,19 @@
 
     window.closeGameArena = () => {
       if (typeof activeGameCleanup === "function") { activeGameCleanup(); activeGameCleanup = null; }
+      if (pendingGameFinishTimer) {
+        clearInterval(pendingGameFinishTimer);
+        pendingGameFinishTimer = null;
+      }
+      gameRoundStartedAt = 0;
       updateAdWarningBanner(0);
       document.getElementById("activeGameArena").style.display = "none";
     };
 
-    function startSyncedRoundTimer(initialRoundSec, timerElementId, onTimeoutFn) {
-      let rSec = initialRoundSec;
-      const warnSec = Math.max(0, parseInt(getLiveCfg().adWarnSeconds, 10) || 0);
+    function startSyncedRoundTimer(_initialRoundSec, timerElementId, onTimeoutFn) {
+      let rSec = 30;
       const iv = setInterval(() => {
-        if (warnSec > 0 && adRemainingSeconds > 0 && adRemainingSeconds <= warnSec && rSec > adRemainingSeconds && activeSectionName === "games") {
-          rSec = adRemainingSeconds;
-        } else {
-          rSec--;
-        }
+        rSec--;
         const el = document.getElementById(timerElementId);
         if (el) el.textContent = `${Math.max(0, rSec)}s`;
         if (rSec <= 0) {
@@ -3403,6 +3581,11 @@
         return showToast("⚠️ Arcade Games are currently paused by Admin.");
       }
       if (typeof activeGameCleanup === "function") { activeGameCleanup(); activeGameCleanup = null; }
+      if (pendingGameFinishTimer) {
+        clearInterval(pendingGameFinishTimer);
+        pendingGameFinishTimer = null;
+      }
+      gameRoundStartedAt = Date.now();
       ensureMasterAdTicker();
 
       const g = rollerCoinGames.find(x => x.id === gameId);
@@ -4245,6 +4428,76 @@
       showToast(`✅ Paid ${totalCost} Coins! Banner active for ${views} views.`);
     };
 
+    const directLinkClaimsInFlight = new Set();
+    function renderDirectLinkButtons() {
+      const box = document.getElementById("directLinkButtonsList");
+      if (!box) return;
+      const buttons = (getLiveCfg().directLinkButtons || []).map((button, index) => ({ button, index }))
+        .filter(({ button }) => {
+          if (!button?.enabled || !(Number(button.reward) > 0)) return false;
+          try { return new URL(String(button.url || "")).protocol === "https:"; }
+          catch (_) { return false; }
+        });
+      box.replaceChildren();
+      if (!buttons.length) {
+        const note = document.createElement("p");
+        note.className = "live-subnote";
+        note.textContent = "No direct link bonuses are currently enabled.";
+        box.appendChild(note);
+        return;
+      }
+      for (const { button, index } of buttons) {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        const info = document.createElement("div");
+        info.className = "item-info";
+        const title = document.createElement("b");
+        title.textContent = String(button.label || `Bonus Link ${index + 1}`);
+        const amount = document.createElement("div");
+        amount.style.cssText = "font-size:12px;color:var(--accent-gold);";
+        amount.textContent = `+${Number(button.reward)} Coins`;
+        info.append(title, amount);
+        const action = document.createElement("button");
+        action.type = "button";
+        action.className = "btn-primary btn-sm";
+        action.textContent = "Open & Claim";
+        action.addEventListener("click", () => claimDirectLinkReward(index, action));
+        row.append(info, action);
+        box.appendChild(row);
+      }
+    }
+
+    async function claimDirectLinkReward(index, button) {
+      const slot = getLiveCfg().directLinkButtons?.[index];
+      if (!slot?.enabled) return showToast("This direct link is no longer active.");
+      if (!auth?.currentUser || !claimDirectLinkRewardCallable) {
+        return showToast("Sign in to claim direct link bonuses.");
+      }
+      if (directLinkClaimsInFlight.has(slot.id)) return;
+      let destination;
+      try {
+        destination = new URL(String(slot.url || ""));
+        if (destination.protocol !== "https:") throw new Error("HTTPS required");
+      } catch (_) {
+        return showToast("This direct link is not configured correctly.");
+      }
+      directLinkClaimsInFlight.add(slot.id);
+      button.disabled = true;
+      window.open(destination.href, "_blank", "noopener,noreferrer");
+      try {
+        const { data } = await claimDirectLinkRewardCallable({ slotId: String(slot.id) });
+        state.balance = Number(data.balance);
+        saveState();
+        showToast(`✅ ${data.creditedCoins} Coins credited for ${slot.label || "the direct link"}!`);
+      } catch (error) {
+        console.error("Direct link reward was not credited:", error);
+        showToast(`⚠️ Direct link reward was not credited: ${error?.message || "please try again later."}`);
+      } finally {
+        directLinkClaimsInFlight.delete(slot.id);
+        button.disabled = false;
+      }
+    }
+
     function renderDynamicStoreAndEarn() {
       const live = getLiveCfg();
 
@@ -4280,7 +4533,7 @@
                 <b>${t.title}</b> ${t.pinned ? '<span class="badge badge-gold">📌 TOP</span>' : ""} <span class="badge badge-cyan">${t.type || "SURF"}</span>
                 <div style="font-size:12px; color:var(--accent-gold);">+${t.reward} Coins</div>
                 <div id="ptcVerifyStatus_${idx}" class="live-subnote">
-                  ${isClaimed ? 'Completed for today' : activeVer ? (activeVer.ready ? '✅ Visit done! Watch ad & Claim.' : `⏳ Visiting... ${activeVer.rem}s`) : subnoteTxt}
+                  ${isClaimed ? 'Completed for today' : activeVer ? (activeVer.ready ? '✅ Visit done! Claim your reward.' : `⏳ Visiting... ${activeVer.rem}s`) : subnoteTxt}
                 </div>
               </div>
             </div>
@@ -4290,48 +4543,7 @@
         }).join("") : `<div class="card"><p style="font-size:12px;color:var(--text-muted);">No PTC tasks configured yet.</p></div>`;
       }
 
-      const slBox = document.getElementById("shortlinksList");
-      if (slBox) {
-        const links = live.shortlinks || [];
-        const todayStr = new Date().toDateString();
-        if (state.slClaimedDate !== todayStr) {
-          state.slClaimedDate = todayStr;
-          state.slClaimedIds = [];
-        }
-        slBox.innerHTML = links.length ? links.map((s, idx) => {
-          const minSec = Math.min(600, Math.max(30, Number(s.minSeconds) || 60));
-          const requiredViews = Number.isSafeInteger(Number(s.requiredViews)) && Number(s.requiredViews) > 0
-            ? Number(s.requiredViews)
-            : 1;
-          const slKey = String(s.id || `sl_${idx}_${s.title}`);
-          const isClaimed = (state.slClaimedIds || []).includes(slKey);
-          const pendingSl = window._activeShortlinkSession && window._activeShortlinkSession.idx === idx ? window._activeShortlinkSession : null;
-          let btnHtml = `<button class="btn-primary btn-sm" id="slActionBtn_${idx}" onclick="startShortlinkVisit(${idx})">🔗 Visit Link</button>`;
-          if (isClaimed) {
-            btnHtml = `<button class="btn-disabled btn-sm" disabled>✅ Claimed</button>`;
-          } else if (pendingSl && pendingSl.rem <= 0) {
-            btnHtml = `<button class="btn-gold btn-sm" id="slActionBtn_${idx}" onclick="claimVerifiedShortlink(${idx})">🎁 Return & Verify</button>`;
-          } else if (pendingSl) {
-            btnHtml = `<button class="btn-dark btn-sm" id="slActionBtn_${idx}" onclick="checkShortlinkProgress(${idx})">⏳ ${pendingSl.rem}s</button>`;
-          }
-          const slSub = s.subnote || `Complete shortlink steps & claim +${s.reward} Coins`;
-          return `
-          <div class="item-row" id="slRow_${idx}">
-            <div class="item-info">
-              <div class="item-avatar">🔗</div>
-              <div>
-                <b>${s.title}</b> <span class="badge badge-purple">+${s.xp || 10} XP</span> <span class="badge badge-cyan">${requiredViews} ${requiredViews === 1 ? "view" : "views"}</span>
-                <div style="font-size:12px; color:var(--accent-gold);">+${s.reward} Coins</div>
-                <div id="slVerifyStatus_${idx}" class="live-subnote">
-                  ${isClaimed ? 'Completed for today' : pendingSl ? (pendingSl.rem <= 0 ? '✅ Return received. Waiting for signed provider confirmation.' : `⏳ Minimum provider visit: ${pendingSl.rem}s remaining. Return time alone does not earn coins.`) : `${slSub} • Required: ${requiredViews} ${requiredViews === 1 ? "view" : "views"}`}
-                </div>
-              </div>
-            </div>
-            ${btnHtml}
-          </div>
-        `;
-        }).join("") : `<p style="font-size:12px;color:var(--text-muted);">No shortlinks configured yet.</p>`;
-      }
+      renderDirectLinkButtons();
 
       const provGrid = document.getElementById("providersGrid");
       if (provGrid) {
@@ -4414,17 +4626,13 @@
       }
     };
 
-    window.beginShortlinkSession = (data) => {
-      if (!startShortlinkSessionCallable) throw new Error("Secure shortlink verification is not available.");
-      return startShortlinkSessionCallable(data);
-    };
-    window.completeShortlinkSession = (data) => {
-      if (!completeShortlinkSessionCallable) throw new Error("Secure shortlink verification is not available.");
-      return completeShortlinkSessionCallable(data);
-    };
     window.createTaskOrderServer = (data) => {
       if (!createTaskOrderCallable) throw new Error("Secure task orders are not available.");
       return createTaskOrderCallable(data);
+    };
+    window.manageTaskOrderServer = (data) => {
+      if (!manageTaskOrderCallable) throw new Error("Secure task order management is not available.");
+      return manageTaskOrderCallable(data);
     };
     window.submitTaskProofServer = (data) => {
       if (!submitTaskProofCallable) throw new Error("Secure task proof submission is not available.");
@@ -4442,6 +4650,7 @@
       if (!box) return;
       const orders = snapshot.val() || {};
       const available = Object.entries(orders).filter(([, order]) =>
+        !/\b(shortino|short[\s_-]*links?)\b/i.test(`${order?.type || ""} ${order?.title || ""}`) &&
         order && ["active", "open"].includes(order.status) && Number(order.remainingCount) > 0);
       box.innerHTML = available.length ? available.map(([id, order]) => {
         const requirements = Array.isArray(order.requirements) ? order.requirements : [];
@@ -4759,16 +4968,7 @@
         showToast(`✅ PTC completed: +${reward} Coins${bonusMsg ? ` + ${bonusMsg}` : ""}!`);
       };
 
-      if (live.claimAdOnTasks !== false) {
-        startNetworkClaimAdModal(
-          "ptc_claim",
-          `Complete/view a sponsored ad to claim +${reward} Coins for "${t.title}".`,
-          `🎁 Claim +${reward} Coins`,
-          finishPtcClaim
-        );
-      } else {
-        finishPtcClaim();
-      }
+      finishPtcClaim();
     };
 
     window.submitSocialProof = () => {
@@ -4833,8 +5033,7 @@
         actions.style.cssText = "display:flex;justify-content:center;gap:8px;flex-wrap:wrap;";
         [
           ["Tasks & PTC", "ptc"],
-          ["Offerwalls", "offerwalls"],
-          ["Shortlinks", "shortlinks"]
+          ["Offerwalls", "offerwalls"]
         ].forEach(([label, tab], index) => {
           const button = document.createElement("button");
           button.type = "button";
@@ -4880,141 +5079,6 @@
       box.replaceChildren(frame);
       showToast("📺 Aviso Partners widget loaded.");
     };
-
-    window.startShortlinkVisit = async (idx) => {
-      const live = getLiveCfg();
-      if (live.toggles.shortlinksEnabled === false) {
-        return showToast("⚠️ Shortlinks are currently paused by Admin.");
-      }
-      const s = (live.shortlinks || [])[idx];
-      if (!s) return;
-      if (!auth?.currentUser) return showToast("⚠️ Sign in to start a verified shortlink.");
-      if (!s.id) return showToast("⚠️ This shortlink has no server ID. Ask Admin to edit and save it again.");
-
-      if (window._activeShortlinkInterval) {
-        clearInterval(window._activeShortlinkInterval);
-        window._activeShortlinkInterval = null;
-      }
-
-      const slKey = String(s.id || `sl_${idx}_${s.title}`);
-      const popup = window.open("about:blank", "_blank");
-      try {
-        const { data } = await window.beginShortlinkSession({ shortlinkId: slKey });
-        const returnUrl = new URL(location.href);
-        returnUrl.searchParams.set("sl_verify", data.token);
-        let providerUrl = String(data.destinationUrl || "");
-        providerUrl = providerUrl
-          .replace(/\{TOKEN\}/gi, encodeURIComponent(data.token))
-          .replace(/\{USER_ID\}/gi, encodeURIComponent(auth.currentUser.uid))
-          .replace(/\{SHORTLINK_ID\}/gi, encodeURIComponent(data.shortlinkId))
-          .replace(/\{RETURN_URL\}/gi, encodeURIComponent(returnUrl.href));
-        const destination = new URL(providerUrl);
-        if (destination.protocol !== "https:") throw new Error("Provider link must use HTTPS.");
-        const session = {
-          idx, uid: auth.currentUser.uid, slKey, title: s.title, token: data.token,
-          startedAt: Number(data.startedAt), minDurationSeconds: Number(data.minDurationSeconds),
-          expiresAt: Number(data.expiresAt), reward: Number(s.reward) || 0,
-          xp: Number(s.xp) || 10, returnedAt: 0, providerConfirmed: false,
-          rem: Number(data.minDurationSeconds)
-        };
-        window._activeShortlinkSession = session;
-        localStorage.setItem("tasktoplay_shortlink_session_v1", JSON.stringify(session));
-        if (popup && !popup.closed) {
-          popup.opener = null;
-          popup.location.replace(destination.href);
-        } else {
-          location.assign(destination.href);
-          return;
-        }
-        renderDynamicStoreAndEarn();
-        showToast(`🔗 Complete the provider steps and return within ${Math.ceil((session.expiresAt - session.startedAt) / 60000)} minutes.`);
-        window._activeShortlinkInterval = setInterval(() => {
-          const current = window._activeShortlinkSession;
-          if (!current || current.token !== session.token) {
-            clearInterval(window._activeShortlinkInterval);
-            window._activeShortlinkInterval = null;
-            return;
-          }
-          current.rem = Math.max(0, Math.ceil((current.startedAt + current.minDurationSeconds * 1000 - Date.now()) / 1000));
-          renderDynamicStoreAndEarn();
-          if (!current.rem) {
-            clearInterval(window._activeShortlinkInterval);
-            window._activeShortlinkInterval = null;
-          }
-        }, 1000);
-      } catch (error) {
-        if (popup && !popup.closed) popup.close();
-        console.error("Could not start verified shortlink:", error);
-        showToast(`⚠️ Shortlink is unavailable: ${error?.message || "provider setup is incomplete."}`);
-      }
-    };
-
-    window.checkShortlinkProgress = async (idx) => {
-      const cur = window._activeShortlinkSession;
-      if (!cur || cur.idx !== idx) return;
-      cur.rem = Math.max(0, Math.ceil((cur.startedAt + cur.minDurationSeconds * 1000 - Date.now()) / 1000));
-      if (cur.rem > 0) return showToast(`⏳ Please wait ${cur.rem}s before returning.`);
-      return window.claimVerifiedShortlink(idx);
-    };
-
-    window.claimVerifiedShortlink = async (idx) => {
-      const cur = window._activeShortlinkSession;
-      if (!cur || cur.idx !== idx || cur.uid !== auth?.currentUser?.uid || !cur.token) {
-        return showToast("⚠️ Start this shortlink while signed in to create a one-time session.");
-      }
-      cur.rem = Math.max(0, Math.ceil((cur.startedAt + cur.minDurationSeconds * 1000 - Date.now()) / 1000));
-      if (cur.rem > 0) return showToast(`⏳ Please wait ${cur.rem}s before returning.`);
-      try {
-        const { data } = await window.completeShortlinkSession({ token: cur.token });
-        cur.returnedAt = Date.now();
-        cur.providerConfirmed = data.status === "credited" || data.status === "provider_confirmed";
-        if (data.status !== "credited") {
-          localStorage.setItem("tasktoplay_shortlink_session_v1", JSON.stringify(cur));
-          renderDynamicStoreAndEarn();
-          return showToast("⏳ Return recorded. Coins unlock only after the signed provider completion callback.");
-        }
-        state.balance = Number(data.balance);
-        state.xp += Number(cur.xp) || 0;
-        state.contestPoints.shortlink = (state.contestPoints.shortlink || 0) + 15;
-        incrementQuestCounter("shortlinks", 1);
-        state.slClaimedIds = Array.from(new Set([...(state.slClaimedIds || []), cur.slKey]));
-        window._activeShortlinkSession = null;
-        localStorage.removeItem("tasktoplay_shortlink_session_v1");
-        const url = new URL(location.href);
-        url.searchParams.delete("sl_verify");
-        history.replaceState(null, "", url.href);
-        saveState();
-        renderDynamicStoreAndEarn();
-        showToast(`✅ Provider-verified shortlink reward credited: +${Number(data.creditedCoins).toFixed(2)} Coins.`);
-      } catch (error) {
-        console.error("Shortlink return verification failed:", error);
-        showToast(`⚠️ Shortlink not credited: ${error?.message || "verification failed."}`);
-      }
-    };
-
-    async function handleShortlinkReturn(user) {
-      const token = new URLSearchParams(location.search).get("sl_verify");
-      if (!token || !user || !/^[a-f0-9]{64}$/.test(token)) return;
-      let session = window._activeShortlinkSession;
-      try {
-        session ||= JSON.parse(localStorage.getItem("tasktoplay_shortlink_session_v1") || "null");
-      } catch (_) {}
-      if (!session || session.token !== token || session.uid !== user.uid) {
-        showToast("⚠️ This shortlink return does not match a session on this account.");
-        return;
-      }
-      window._activeShortlinkSession = session;
-      const links = getLiveCfg().shortlinks || [];
-      const idx = links.findIndex((link) => link.id === session.slKey);
-      if (idx < 0) return showToast("⚠️ This shortlink is no longer configured.");
-      session.idx = idx;
-      session.rem = Math.max(0, Math.ceil((session.startedAt + session.minDurationSeconds * 1000 - Date.now()) / 1000));
-      if (session.rem > 0) {
-        showToast(`⏳ Return received too early. Please wait ${session.rem}s and verify again.`);
-        return;
-      }
-      await window.claimVerifiedShortlink(idx);
-    }
 
     window.submitUserTask = () => {
       const title = document.getElementById("userTaskTitle").value.trim();
@@ -5084,7 +5148,7 @@
       const curMonth = getCurrentMonthKey();
       if (state.contestMonth !== curMonth) {
         state.contestMonth = curMonth;
-        state.contestPoints = { offerwall: 0, referral: 0, shortlink: 0, ptc: 0 };
+        state.contestPoints = { offerwall: 0, referral: 0, ptc: 0, games: 0 };
         localStorage.setItem("cryptohub_multiearn_v8", JSON.stringify(state));
       }
     }
@@ -5097,6 +5161,25 @@
       if (Array.isArray(live.contestTiers) && live.contestTiers.length) return live.contestTiers;
       if (Array.isArray(live.contestRanks) && live.contestRanks.length) return live.contestRanks;
       return [];
+    }
+
+    function formatContestPrize(prize) {
+      if (prize == null || prize === "") return "—";
+      if (typeof prize !== "object") return String(prize);
+      const description = String(prize.customText || prize.prizeText || prize.prize || prize.label || prize.title || prize.text || prize.name || "").trim();
+      const currency = String(prize.currency || "").toUpperCase();
+      const amount = prize.amount ?? prize.value;
+      const coins = Number(prize.coins ?? prize.rewardCoins ?? prize.coinReward ??
+        (currency === "COINS" ? amount : undefined) ?? prize.reward);
+      const gram = Number(prize.gram ?? prize.rewardGram ?? prize.gramReward ??
+        (currency === "GRAM" ? amount : undefined));
+      const amounts = [];
+      if (Number.isFinite(coins) && coins > 0) amounts.push(`${coins} Coins`);
+      if (Number.isFinite(gram) && gram > 0) amounts.push(`${gram} GRAM`);
+      const details = amounts.join(" + ");
+      if (description && details) return `${description} — ${details}`;
+      if (description || details) return description || details;
+      return "Prize details pending";
     }
 
     function renderContests() {
@@ -5147,13 +5230,13 @@
         rows = adminBoard.map((entry, idx) => ({
           name: entry.name || `Player #${idx + 1}`,
           pts: Number(entry.pts || entry.points || 0),
-          prize: entry.prize || rewards[idx] || "Admin Prize",
+          prize: formatContestPrize(entry.prize || rewards[idx] || "Admin Prize"),
           isMe: false
         }));
-        rows.push({ name: myName, pts: myPts, prize: rewards[rows.length] || "—", isMe: true });
+        rows.push({ name: myName, pts: myPts, prize: formatContestPrize(rewards[rows.length]), isMe: true });
         rows.sort((a, b) => b.pts - a.pts);
       } else {
-        rows = [{ name: myName, pts: myPts, prize: rewards[0] || "Admin Prize", isMe: true }];
+        rows = [{ name: myName, pts: myPts, prize: formatContestPrize(rewards[0] || "Admin Prize"), isMe: true }];
       }
 
       const podium = document.getElementById("contestPodium");
@@ -5167,7 +5250,7 @@
               <div style="font-size:22px;">${medal}</div>
               <div style="font-weight:800; font-size:13px; margin-top:4px;">${r.name}${r.isMe ? " (You)" : ""}</div>
               <div style="color:var(--accent-cyan); font-size:12px; font-weight:700;">${r.pts} pts</div>
-              <div style="color:var(--accent-gold); font-size:11px; margin-top:2px;">${r.prize}</div>
+              <div style="color:var(--accent-gold); font-size:11px; margin-top:2px;">${escapeTaskHtml(r.prize)}</div>
             </div>
           `;
         }).join("");
@@ -5180,7 +5263,7 @@
             <td><b>#${idx + 1}</b></td>
             <td>${r.name}${r.isMe ? ' <span class="badge badge-cyan">YOU</span>' : ''}</td>
             <td>${r.pts} pts</td>
-            <td style="color:var(--accent-gold); font-weight:700;">${r.prize}</td>
+            <td style="color:var(--accent-gold); font-weight:700;">${escapeTaskHtml(r.prize)}</td>
           </tr>
         `).join("");
       }
@@ -5476,7 +5559,7 @@
 
     function referralShareMessage() {
       const code = new URL(refLink).searchParams.get("ref") || "";
-      return `🎮 TaskToPlayRewards\n\nJoin me for 4-hour virtual mining, arcade games, social earning tasks, offerwalls and shortlinks, daily quests, lucky spin, monthly contests, referral rewards, and wallet tools.\n\nMy referral code: ${code}\nJoin here: ${refLink}`;
+      return `🎮 TaskToPlayRewards\n\nJoin me for 4-hour virtual mining, arcade games, social earning tasks, offerwalls, daily quests, lucky spin, monthly contests, referral rewards, and wallet tools.\n\nMy referral code: ${code}\nJoin here: ${refLink}`;
     }
 
     window.copyReferralShareText = async () => {
@@ -5521,9 +5604,14 @@
 
     let userRecordUnsubscribe = null;
     let supportTicketUnsubscribe = null;
+    let taskOrdersUnsubscribe = null;
     if (auth) {
       onAuthStateChanged(auth, async (user) => {
         currentUser = user;
+        window.currentAuthenticatedUid = user?.uid || "";
+        window.currentUserTaskOrders = {};
+        window.currentUserOrderCount = 0;
+        window.renderMyTaskOrders?.();
         const accountUid = user?.uid || (tgUser?.id ? `tg_${tgUser.id}` : null);
         if (accountUid) state.authUid = accountUid;
         else delete state.authUid;
@@ -5531,14 +5619,13 @@
         updateReferralLink(accountUid);
         if (typeof userRecordUnsubscribe === "function") userRecordUnsubscribe();
         if (typeof supportTicketUnsubscribe === "function") supportTicketUnsubscribe();
+        if (typeof taskOrdersUnsubscribe === "function") taskOrdersUnsubscribe();
         userRecordUnsubscribe = null;
         supportTicketUnsubscribe = null;
+        taskOrdersUnsubscribe = null;
         const btn = document.getElementById("authHeaderBtn");
         if (user) {
           btn.textContent = "Logout";
-          handleShortlinkReturn(user).catch((error) => {
-            console.error("Could not process shortlink return:", error);
-          });
           if (lastSessionRecordUid !== user.uid) {
             lastSessionRecordUid = user.uid;
             recordSessionEventCallable?.({ event: "login" }).catch((error) => {
@@ -5570,19 +5657,6 @@
             state.miningUnlocked = d.miningUnlocked ?? state.miningUnlocked;
             state.contestMonth = d.contestMonth ?? state.contestMonth;
             state.contestPoints = d.contestPoints ?? state.contestPoints;
-            const pendingSession = window._activeShortlinkSession;
-            if (pendingSession?.token && d.shortlinkSessions?.[pendingSession.token]) {
-              const serverSession = d.shortlinkSessions[pendingSession.token];
-              pendingSession.providerConfirmed = Boolean(serverSession.providerConfirmed);
-              pendingSession.returnedAt = Number(serverSession.returnedAt) || pendingSession.returnedAt;
-              if (serverSession.status === "credited") {
-                pendingSession.rem = 0;
-                const linkIndex = (getLiveCfg().shortlinks || []).findIndex((link) => link.id === pendingSession.slKey);
-                if (linkIndex >= 0) {
-                  state.slClaimedIds = Array.from(new Set([...(state.slClaimedIds || []), pendingSession.slKey]));
-                }
-              }
-            }
             renderAll();
             renderDynamicStoreAndEarn();
           }, (error) => console.error("User profile sync failed:", error));
@@ -5591,11 +5665,24 @@
             const box = document.getElementById("communityTaskOrders");
             if (box) box.textContent = "Task orders could not be loaded. Check your connection and access.";
           });
+          taskOrdersUnsubscribe = onValue(ref(db, "taskOrders"), (snapshot) => {
+            window.currentUserTaskOrders = Object.fromEntries(Object.entries(snapshot.val() || {})
+              .filter(([, order]) => order?.uid === user.uid));
+            window.renderMyTaskOrders?.();
+          }, (error) => {
+            console.error("Your task orders failed to load:", error);
+            const box = document.getElementById("placedOrdersList");
+            if (box) box.textContent = "Your orders could not be loaded. Check your connection and access.";
+          });
           supportTicketUnsubscribe = onValue(ref(db, `supportTickets/${user.uid}`), (snap) => {
             syncSupportTicketsFromFirebase(snap.exists() ? snap.val() : {});
           }, (error) => console.error("Support ticket sync failed:", error));
         } else {
           lastSessionRecordUid = null;
+          window.currentUserTaskOrders = {};
+          window.currentUserOrderCount = 0;
+          window.currentAuthenticatedUid = "";
+          window.renderMyTaskOrders?.();
           btn.textContent = "Login";
           btn.onclick = openAuthModal;
         }
@@ -5628,7 +5715,6 @@
       const REF_WALL_MAX_SPOTS = 18;
       const STORAGE_KEY_WALL = "cryptohub_refwall_v1";
       const STORAGE_KEY_EXCHANGE = "cryptohub_refexchange_v1";
-      const STORAGE_KEY_ORDERS = "cryptohub_placed_orders_v1";
       const STORAGE_KEY_DEPOSITS = "cryptohub_deposits_v1";
 
       let selectedAdSize = "468x60";
@@ -6260,7 +6346,10 @@
             quantity: qty,
             rewardCoins: unitCost,
             requirements: reqProof,
-            customRequirement
+            customRequirement,
+            note,
+            watchDuration,
+            assignMeta
           });
           const st = readMainState();
           st.balance = Number(data.balance);
@@ -6281,33 +6370,101 @@
         }
       };
 
-      function renderPlacedOrders() {
+      window.renderMyTaskOrders = function () {
         const box = document.getElementById("placedOrdersList");
         if (!box) return;
-        let list = [];
-        try { list = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || "[]"); } catch (_) { list = []; }
-        if (!list.length) {
-          box.innerHTML = `<p style="font-size:12px;color:var(--text-muted);">No orders placed yet.</p>`;
+        const rows = Object.entries(window.currentUserTaskOrders || {})
+          .filter(([, order]) => !/\b(shortino|short[\s_-]*links?)\b/i.test(`${order?.type || ""} ${order?.title || ""}`));
+        window.currentUserOrderCount = rows.length;
+        const count = document.getElementById("myOrdersCount");
+        if (count) count.textContent = `My orders: ${rows.length}`;
+        if (!rows.length) {
+          box.innerHTML = `<p class="live-subnote">No campaign orders have been placed from this account yet.</p>`;
+          renderHonorBoards();
           return;
         }
-        box.innerHTML = list.slice(0, 10).map(o => {
-          const proofTxt = o.reqProof && o.reqProof.length ? ` • Proof: ${o.reqProof.join(", ")}` : "";
-          const durTxt = o.watchDuration ? ` • Duration: ${o.watchDuration}` : "";
-          const am = o.assignMeta;
-          const assignSummary = am
-            ? `<div style="font-size:11px;color:var(--accent-cyan);">Category: ${am.taskCategory} • Check: ${am.checkMethod} • Geo: ${am.geotargeting}${am.geoCountries ? ` (${am.geoCountries})` : ""} • Time: ${am.maxTime}${am.activityTarget ? ` • Activity: ${am.activityType} (${am.activityTarget})` : ""}</div>`
-            : "";
-          return `
-            <div class="item-row" style="margin-bottom:8px;">
-              <div>
-                <b style="font-size:13px;">${o.title}</b> <span class="badge badge-cyan">${o.type}</span>
-                <div style="font-size:11px;color:var(--text-muted);">Qty: ${o.qty} × ${o.unitCost} = <b>${o.totalCost} ${o.currency}</b>${proofTxt}${durTxt}</div>
-                ${assignSummary}
-              </div>
-              <span class="badge badge-green">${o.status}</span>
+        box.innerHTML = rows.map(([id, order]) => {
+          const safeId = escapeTaskHtml(id);
+          const editable = order.status === "pending_approval" &&
+            !(Number(order.completedCount) || Number(order.pendingCount));
+          const status = escapeTaskHtml(order.status || "pending_approval").replace(/_/g, " ");
+          return `<div class="item-row" style="margin-bottom:8px;align-items:flex-start;">
+            <div style="min-width:0;flex:1;">
+              <b style="font-size:13px;">${escapeTaskHtml(order.title || "Campaign order")}</b>
+              <span class="badge badge-cyan">${escapeTaskHtml(order.type || "Task")}</span>
+              <div class="live-subnote">Qty: ${Number(order.quantity) || 0} × ${Number(order.rewardCoins) || 0} = ${Number(order.totalBudgetCoins) || 0} Coins • ${status}</div>
+              <div class="live-subnote">Completed ${Number(order.completedCount) || 0} • Pending ${Number(order.pendingCount) || 0} • Remaining ${Number(order.remainingCount) || 0}</div>
             </div>
-          `;
+            ${editable ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-dark btn-sm" onclick="editMyTaskOrder('${safeId}')">Edit</button>
+              <button type="button" class="btn-red btn-sm" onclick="deleteMyTaskOrder('${safeId}')">Delete</button>
+            </div>` : `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn-dark btn-sm" disabled title="Order activity has started">Edit</button>
+              <button type="button" class="btn-red btn-sm" disabled title="Order activity has started">Delete</button>
+              <span class="live-subnote">Changes lock after approval or task activity begins.</span>
+            </div>`}
+          </div>`;
         }).join("");
+        renderHonorBoards();
+      };
+
+      window.editMyTaskOrder = async (orderId) => {
+        const order = window.currentUserTaskOrders?.[orderId];
+        if (!order || order.uid !== window.currentAuthenticatedUid || order.status !== "pending_approval" ||
+            Number(order.completedCount) || Number(order.pendingCount)) {
+          return window.showToast?.("This order can only be edited while awaiting approval and before any activity.");
+        }
+        const title = window.prompt("Order title", order.title || "");
+        if (title === null) return;
+        const url = window.prompt("HTTPS target URL", order.url || "");
+        if (url === null) return;
+        const quantityText = window.prompt("Quantity / executions", String(order.quantity || 1));
+        if (quantityText === null) return;
+        const rewardText = window.prompt("Coins paid per execution", String(order.rewardCoins || 0));
+        if (rewardText === null) return;
+        const quantity = Number(quantityText);
+        const rewardCoins = Number(rewardText);
+        if (!title.trim() || !/^https:\/\//i.test(url.trim()) ||
+            !Number.isInteger(quantity) || quantity < 1 ||
+            !Number.isFinite(rewardCoins) || rewardCoins <= 0) {
+          return window.showToast?.("Enter a title, HTTPS URL, positive whole quantity, and positive reward.");
+        }
+        if (!window.confirm("Save these changes? Any increase in the reserved budget will be deducted from your balance; a decrease will be refunded.")) return;
+        try {
+          const { data } = await window.manageTaskOrderServer({
+            operation: "edit", orderId, title: title.trim(), url: url.trim(), quantity, rewardCoins
+          });
+          const st = readMainState();
+          st.balance = Number(data.balance);
+          writeMainState(st);
+          window.showToast?.("✅ Order updated and its reserved budget reconciled.");
+        } catch (error) {
+          console.error("Secure task order edit failed:", error);
+          window.showToast?.(`❌ Order was not updated: ${error?.message || "server verification failed."}`);
+        }
+      };
+
+      window.deleteMyTaskOrder = async (orderId) => {
+        const order = window.currentUserTaskOrders?.[orderId];
+        if (!order || order.uid !== window.currentAuthenticatedUid || order.status !== "pending_approval" ||
+            Number(order.completedCount) || Number(order.pendingCount)) {
+          return window.showToast?.("This order can only be deleted while awaiting approval and before any activity.");
+        }
+        if (!window.confirm(`Delete "${order.title || "this order"}" and refund its unused reserved budget?`)) return;
+        try {
+          const { data } = await window.manageTaskOrderServer({ operation: "delete", orderId });
+          const st = readMainState();
+          st.balance = Number(data.balance);
+          writeMainState(st);
+          window.showToast?.(`🗑️ Order deleted; ${Number(data.refundedCoins) || 0} Coins were refunded.`);
+        } catch (error) {
+          console.error("Secure task order deletion failed:", error);
+          window.showToast?.(`❌ Order was not deleted: ${error?.message || "server verification failed."}`);
+        }
+      };
+
+      function renderPlacedOrders() {
+        window.renderMyTaskOrders?.();
       }
       // PART END: ORDER CAMPAIGN AND TASK BUILDER
 
@@ -6465,8 +6622,7 @@
         const wallEntries = readRefWallEntries();
         const wallRankIdx = wallEntries.findIndex(e => e.code === ident.code);
         const wallRankText = wallRankIdx >= 0 ? `#${wallRankIdx + 1} / ${REF_WALL_MAX_SPOTS}` : "Not Listed";
-        let ordersCount = 0;
-        try { ordersCount = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || "[]").length; } catch (_) {}
+        const ordersCount = window.currentUserOrderCount || 0;
         const power = Number((st.basePower || 0) + (st.tempPower || 0)).toFixed(2);
         const balance = Number(st.balance || 0).toFixed(2);
         const gram = Number(st.gramBalance || 0).toFixed(6);
@@ -6523,7 +6679,18 @@
       }
       function getLive() {
         const st = getSt();
-        return st.liveSettings || {};
+        const live = st.liveSettings || {};
+        return {
+          ...live,
+          dailyQuests: Array.isArray(live.dailyQuests)
+            ? live.dailyQuests.filter((quest) => {
+              const metric = String(quest?.cat || quest?.metric || quest?.category || "").toLowerCase().trim();
+              const title = String(quest?.title || "");
+              return metric !== "shortlink" && metric !== "shortlinks" && metric !== "short links" &&
+                !/short[\s_-]*links?/i.test(title);
+            })
+            : []
+        };
       }
 
       // Admin Panel (q.cat) aur legacy (q.metric / q.category) dono ko support karta hai
@@ -6535,13 +6702,11 @@
         if (raw === "game_wins" || raw === "wins") return "game_wins";
         if (raw === "spins" || raw === "spin" || raw === "lucky_spin" || raw === "daily_spin") return "spins";
         if (raw === "ptc" || raw === "ptc_ads" || raw === "ads" || raw === "surf") return "ptc";
-        if (raw === "shortlinks" || raw === "shortlink" || raw === "links") return "shortlinks";
         if (raw === "videos" || raw === "video" || raw === "youtube" || raw === "yt") return "videos";
         if (raw === "offerwalls" || raw === "offerwall" || raw === "offers") return "offerwalls";
 
         if (title.includes("spin")) return "spins";
         if (title.includes("ptc") || title.includes("surf") || title.includes("ad")) return "ptc";
-        if (title.includes("shortlink") || title.includes("short link") || title.includes("link")) return "shortlinks";
         if (title.includes("video") || title.includes("youtube")) return "videos";
         if (title.includes("offer")) return "offerwalls";
         if (title.includes("win") && title.includes("game")) return "games";
@@ -6629,7 +6794,7 @@
         const todayStr = new Date().toDateString();
         if (st.questDate !== todayStr) {
           st.questDate = todayStr;
-          st.questStats = { games: 0, game_wins: 0, spins: 0, ptc: 0, shortlinks: 0, videos: 0, offerwalls: 0 };
+          st.questStats = { games: 0, game_wins: 0, spins: 0, ptc: 0, videos: 0, offerwalls: 0 };
           st.claimedQuests = [];
         }
         if (!Array.isArray(st.claimedQuests)) st.claimedQuests = [];
